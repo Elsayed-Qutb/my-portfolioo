@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pharmacy Management System — Project</title>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: #f4f4f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    .back-btn {
+      padding: 12px 20px;
+      background: #0B3C66;
+      color: white;
+      border: none;
+      margin: 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .project-container {
+      max-width: 950px; /* تصغير بعض الشيء */
+      margin: auto;
+      padding: 20px;
+      text-align: center;
+      border: 2px solid var(--purple) !important;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #0B3C66;
+    }
+
+    .carousel {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 0 18px rgba(0,0,0,0.15);
+    }
+
+    .carousel-images {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+      border: 2px solid var(--purple) !important;
+    }
+
+    .carousel-images img {
+      width: 100%; /* تصغير الصور */
+      height: 100%;
+      margin: 0 auto;
+      flex-shrink: 0;
+     border: 2px solid var(--purple) !important;
+    }
+
+    .carousel-description {
+      margin-top: 15px;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #333;
+      min-height: 60px;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(26, 115, 232, 0.8);
+      border: none;
+      color: white;
+      font-size: 24px;
+      padding: 8px 12px;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    .prev-btn { left: 22px; }
+    .next-btn { right: 22px; }
+  </style>
+</head>
+<body>
+
+  <button class="back-btn" onclick="history.back()">← Back</button>
+
+  <div class="project-container">
+    <h1>Pharmacy Management System</h1>
+
+    <div class="carousel">
+      <div class="carousel-images">
+        <img src="images/login pharmacy1.PNG" alt="Inventory Management">
+        <img src="images/main form pharmacy.PNG" alt="Billing System">
+        <img src="images/medicine pharmacy.PNG" alt="Reports & Analytics">
+        <img src="images/employee pharmacy.PNG" alt="Sales Dashboard"> 
+      </div>
+      <button class="carousel-btn prev-btn" onclick="prevSlide()">❮</button>
+      <button class="carousel-btn next-btn" onclick="nextSlide()">❯</button>
+    </div>
+
+    <div class="carousel-description" id="carousel-description">
+      The Login Page serves as the entry point for the system. It contains username and password fields to ensure secure access. Only authorized users can log in and proceed to the main dashboard, protecting sensitive pharmacy data.
+    </div>
+  </div>
+
+  <script>
+    const descriptions = [
+      "The Login Page serves as the entry point for the system. It contains username and password fields to ensure secure access. Only authorized users can log in and proceed to the main dashboard, protecting sensitive pharmacy data. ",
+      "Upon successful login, the user reaches the Main Form, which acts as the central hub. It features four main buttons: Medicine, Employee, Company, and Billing. Each button navigates to its respective module, allowing the user to access all key functionalities from one place.",
+      "The Medicine Form enables comprehensive inventory management. Users can add new medicines, edit existing details such as quantity, price, and expiration date, or remove medicines from stock. This form ensures accurate and up-to-date inventory records, which is essential for day-to-day operations.",
+      "The Employee Form provides tools to manage employee information. Users can add or update employee details, monitor salaries, and track attendance. This module simplifies human resource management within the pharmacy." // وصف الصورة الجديدة
+    ];
+
+    const carouselImages = document.querySelector('.carousel-images');
+    const descriptionDiv = document.getElementById('carousel-description');
+    let currentIndex = 0;
+
+    function updateCarousel() {
+      carouselImages.style.transform = `translateX(-${currentIndex * 100}%)`;
+      descriptionDiv.textContent = descriptions[currentIndex];
+    }
+
+    function nextSlide() {
+      currentIndex = (currentIndex + 1) % descriptions.length;
+      updateCarousel();
+    }
+
+    function prevSlide() {
+      currentIndex = (currentIndex - 1 + descriptions.length) % descriptions.length;
+      updateCarousel();
+    }
+  </script>
+
+</body>
+</html>
